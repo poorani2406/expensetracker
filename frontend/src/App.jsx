@@ -9,7 +9,7 @@ import Income from "./pages/Income";
 import Expense from "./pages/Expense";
 import Profile from "./pages/Profile";
 
-export const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
+export const API_BASE = import.meta.env.VITE_API_URL || "/api";
 
 const ProtectedRoute = ({ user, children }) => {
   const token = localStorage.getItem("token") || sessionStorage.getItem("token");
