@@ -1,6 +1,11 @@
 import mongoose from "mongoose";
 
-export const connectDB=async()=>{
-    await mongoose.connect("mongodb+srv://poorani24official_db_user:GnZg1mS7WsyGmo8x@cluster0.ds31dkr.mongodb.net/")
-    .then(()=>console.log("DB CONNECTED"));  
-}
+export const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("DB CONNECTED");
+  } catch (error) {
+    console.error("DB Connection Error:", error.message);
+    process.exit(1);
+  }
+};
